@@ -1614,3 +1614,92 @@ img {
     background: var(--primary);
     color: var(--dark);
 }
+
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: #FFD700;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* ============================================
+   RESPONSIVO
+============================================ */
+
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: flex;
+    }
+
+    #navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #000;
+        display: none;
+        padding: 20px 0;
+    }
+
+    #navbar ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* QUANDO CLICAR */
+    #menu-toggle:checked ~ #navbar {
+        display: block;
+    }
+
+    .header-container {
+        position: relative;
+    }
+
+    /* HERO */
+    .hero h1 {
+        font-size: 2.3rem;
+        text-align: center;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* GRIDS */
+    .services-grid,
+    .team-grid,
+    .about-grid,
+    .footer-grid,
+    .location-wrapper,
+    .scheduling-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .booking-form,
+    .booking-info {
+        width: 100%;
+    }
+}
